@@ -1,55 +1,81 @@
 
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const FindDoctorSearch = ({ doctors = [], onSearch }) => {
   const [search, setSearch] = useState("");
+  const [speciality, setSpeciality] = useState("");
+
+  const navigate = useNavigate();
+
+  const specialities = [
+    "Cardiology",
+    "Dermatology",
+    "Neurology",
+    "Pediatrics",
+    "Orthopedics",
+    "Gynecology",
+    "General Medicine"
+  ];
 
   const handleSearch = (e) => {
-    const value = e.target.value;
-    setSearch(value);
+    e.preventDefault();
 
     if (onSearch) {
-      onSearch(value);
+      onSearch(search, speciality);
     }
-  };
 
-  const filteredDoctors = doctors.filter((doctor) => {
-    const name = doctor.firstName || doctor.name || "";
-    const specialization = doctor.doctorDepartment || doctor.specialization || "";
-
-    return (
-      name.toLowerCase().includes(search.toLowerCase()) ||
-      specialization.toLowerCase().includes(search.toLowerCase())
+    navigate(
+      `/doctors?search=${encodeURIComponent(search)}&speciality=${encodeURIComponent(speciality)}`
     );
-  });
+  };
 
   return (
     <div className="doctor-search">
       <h2>Find Your Doctor</h2>
 
-      <input
-        type="text"
-        placeholder="Search by doctor name or specialization"
-        value={search}
-        onChange={handleSearch}
-      />
+      <form onSubmit={handleSearch}>
+        <input
+          type="text"
+          placeholder="Search doctor by name"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <select
+          value={speciality}
+          onChange={(e) => setSpeciality(e.target.value)}
+        >
+          <option value="">Select Speciality</option>
+          {specialities.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+
+        <button type="submit">Search Doctor</button>
+      </form>
 
       <div className="doctor-results">
-        {filteredDoctors.length > 0 ? (
-          filteredDoctors.map((doctor, index) => (
+        {doctors
+          .filter((doctor) => {
+            const name = doctor.firstName || doctor.name || "";
+            const department =
+              doctor.doctorDepartment || doctor.specialization || "";
+
+            return (
+              name.toLowerCase().includes(search.toLowerCase()) &&
+              (!speciality || department.toLowerCase() === speciality.toLowerCase())
+            );
+          })
+          .map((doctor, index) => (
             <div key={doctor._id || index} className="doctor-card">
-              <h3>
-                {doctor.firstName || doctor.name}
-              </h3>
-              <p>
-                {doctor.doctorDepartment || doctor.specialization}
-              </p>
+              <h3>{doctor.firstName || doctor.name}</h3>
+              <p>{doctor.doctorDepartment || doctor.specialization}</p>
               <p>{doctor.email}</p>
             </div>
-          ))
-        ) : (
-          <p>No doctors found.</p>
-        )}
+          ))}
       </div>
     </div>
   );
