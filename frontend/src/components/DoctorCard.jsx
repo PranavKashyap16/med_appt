@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 
-const DoctorCard = ({ doctor, appointmentId }) => {
+const DoctorCard = ({ doctor, appointmentId, setAppointments }) => {
   const [cancelled, setCancelled] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -31,8 +31,34 @@ const DoctorCard = ({ doctor, appointmentId }) => {
         throw new Error(data.message || "Cancellation failed");
       }
 
+      // Remove cancelled appointment from parent state
+      if (setAppointments) {
+        setAppointments((prev) =>
+          prev.filter(
+            (appointment) =>
+              appointment._id !== appointmentId
+          )
+        );
+      }
+
+      // Update localStorage
+      const appointments = JSON.parse(
+        localStorage.getItem("appointments") || "[]"
+      );
+
+      const updatedAppointments = appointments.filter(
+        (appointment) =>
+          appointment._id !== appointmentId
+      );
+
+      localStorage.setItem(
+        "appointments",
+        JSON.stringify(updatedAppointments)
+      );
+
       setCancelled(true);
       alert("Appointment cancelled successfully!");
+
     } catch (error) {
       alert(error.message);
     } finally {
