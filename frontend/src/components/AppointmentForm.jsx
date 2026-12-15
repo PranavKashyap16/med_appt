@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 
-const AppointmentForm = () => {
+const AppointmentForm = ({ onSubmit }) => {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -18,6 +18,11 @@ const AppointmentForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (onSubmit) {
+      onSubmit(formData);
+    }
+
     alert("Appointment booked successfully!");
   };
 
@@ -30,9 +35,9 @@ const AppointmentForm = () => {
         <input
           type="text"
           name="name"
-          placeholder="Enter your name"
           value={formData.name}
           onChange={handleChange}
+          placeholder="Enter your name"
           required
         />
 
@@ -40,9 +45,9 @@ const AppointmentForm = () => {
         <input
           type="tel"
           name="phone"
-          placeholder="Enter phone number"
           value={formData.phone}
           onChange={handleChange}
+          placeholder="Enter phone number"
           required
         />
 
