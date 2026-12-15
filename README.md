@@ -1,14 +1,13 @@
-# Doctor Appointment Booking System
+
+# Medical Appointment Booking
 
 ## Project Overview
-A web-based Doctor Appointment Booking System that allows patients to register, log in, search for doctors, book appointments, manage profiles, and submit reviews.
+A web-based Medical Appointment Booking System that allows patients to register, log in, search for doctors, book appointments, manage profiles, and submit reviews.
 
 ## Features
 - Patient Registration and Login
-- Navigation Bar
 - Doctor Search
-- Appointment Booking
-- Appointment Cancellation
+- Appointment Booking and Cancellation
 - Patient Profile Management
 - Doctor Reviews
 - Notifications
@@ -17,10 +16,8 @@ A web-based Doctor Appointment Booking System that allows patients to register, 
 ## Technologies Used
 - React.js
 - JavaScript
-- HTML5
-- CSS3
-- Node.js
-- Express.js
+- HTML5 and CSS3
+- Node.js and Express.js
 - MongoDB
 
 ## Installation and Setup
@@ -28,38 +25,19 @@ A web-based Doctor Appointment Booking System that allows patients to register, 
 ### Prerequisites
 - Node.js
 - npm
-- Git
 
 ### Steps
-
 1. Clone the repository:
-
-```bash
-git clone https://github.com/PranavKashyap16/doctor-appointment-booking.git
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd doctor-appointment-booking
-```
-
+   `git clone https://github.com/PranavKashyap16/med_appt.git`
+2. Navigate to the frontend folder:
+   `cd med_appt/frontend`
 3. Install dependencies:
-
-```bash
-npm install
-```
-
+   `npm install`
 4. Start the development server:
-
-```bash
-npm run dev
-```
-
-5. Open the localhost URL displayed in the terminal.
+   `npm run dev`
 
 ## Project Objective
-To provide a simple and convenient platform for patients to find doctors and manage medical appointments online.
+To provide a convenient platform for patients to find doctors and manage medical appointments online.
 
 ## Author
 Pranav Kashyap
